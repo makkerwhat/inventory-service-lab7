@@ -1,0 +1,253 @@
+{
+  "info": {
+    "name": "Inventory Service API (Lab 7)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. GET /RegisterForm.html (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/RegisterForm.html"
+      }
+    },
+    {
+      "name": "2. GET /SearchForm.html (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/SearchForm.html"
+      }
+    },
+    {
+      "name": "3. POST /register - Success with photo (201 Created)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "inventory_name",
+              "value": "Ноутбук Lenovo ThinkPad",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Аудиторія 204, інв. №1042",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/register"
+      }
+    },
+    {
+      "name": "4. POST /register - Missing name (400 Bad Request)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "description",
+              "value": "Без назви",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/register"
+      }
+    },
+    {
+      "name": "5. GET /inventory - List all (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inventory"
+      }
+    },
+    {
+      "name": "6. DELETE /inventory - Method Not Allowed (405)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/inventory"
+      }
+    },
+    {
+      "name": "7. GET /inventory/1 - Get one (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inventory/1"
+      }
+    },
+    {
+      "name": "8. GET /inventory/abc - Invalid ID (400 Bad Request)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inventory/abc"
+      }
+    },
+    {
+      "name": "9. GET /inventory/9999 - Not Found (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inventory/9999"
+      }
+    },
+    {
+      "name": "10. PUT /inventory/1 - Update name & description (200 OK)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ноутбук Lenovo ThinkPad T14\",\n  \"description\": \"Оновлений опис, каб. 305\"\n}"
+        },
+        "url": "{{baseUrl}}/inventory/1"
+      }
+    },
+    {
+      "name": "11. PUT /inventory/1 - Empty body (400 Bad Request)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": "{{baseUrl}}/inventory/1"
+      }
+    },
+    {
+      "name": "12. GET /inventory/1/photo - View image (200 OK)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inventory/1/photo"
+      }
+    },
+    {
+      "name": "13. PUT /inventory/1/photo - Replace photo (200 OK)",
+      "request": {
+        "method": "PUT",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/inventory/1/photo"
+      }
+    },
+    {
+      "name": "14. PUT /inventory/1/photo - No file (400 Bad Request)",
+      "request": {
+        "method": "PUT",
+        "body": {
+          "mode": "formdata",
+          "formdata": []
+        },
+        "url": "{{baseUrl}}/inventory/1/photo"
+      }
+    },
+    {
+      "name": "15. POST /search - With photo flag (200 OK)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "has_photo",
+              "value": "on",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/search"
+      }
+    },
+    {
+      "name": "16. POST /search - Without photo flag (200 OK)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "1",
+              "type": "text"
+            }
+          ]
+        },
+        "url": "{{baseUrl}}/search"
+      }
+    },
+    {
+      "name": "17. DELETE /inventory/1 - Delete item (204 No Content)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/inventory/1"
+      }
+    },
+    {
+      "name": "18. GET /inventory/1/photo - Deleted item photo (404 Not Found)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/inventory/1/photo"
+      }
+    }
+  ]
+}
