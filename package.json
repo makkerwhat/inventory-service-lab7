@@ -1,0 +1,21 @@
+{
+  "name": "inventory-service-lab7",
+  "version": "1.0.0",
+  "description": "Inventory service REST API with Express 5, PostgreSQL and Docker",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js --host ${HOST:-0.0.0.0} --port ${PORT:-3000} --cache ${CACHE_DIR:-./uploads}",
+    "dev": "nodemon --watch src --inspect=0.0.0.0:9229 src/index.js -- --host ${HOST:-0.0.0.0} --port ${PORT:-3000} --cache ${CACHE_DIR:-./uploads}"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
