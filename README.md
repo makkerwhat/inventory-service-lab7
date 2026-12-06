@@ -45,3 +45,10 @@
 `{"id": 1, "name": "Ноутбук Lenovo ThinkPad", "description": "Аудиторія 204, інв. №1042", "photo_url": "http://localhost:8080/inventory/1/photo", "created_at": "2026-12-06T14:00:00.000Z"}`
 
 *(Якщо фото для речі не завантажене, поле `photo_url` має значення `null`).*
+
+---
+
+## Тестування та перевірка збереження даних
+
+- Імпортуйте файл `collection.json` у Postman (використовується змінна `{{baseUrl}} = http://localhost:8080`).
+- Для перевірки збереження даних виконайте `docker compose down` і повторно `docker compose up -d`: записи у PostgreSQL та файли фотографій у volume `uploads_data` залишаються без змін.
